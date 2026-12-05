@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ tool_name }} · 使用指南 · 规划酱</title>
+    <meta name="description" content="{{ tool_name }}完整使用说明，包含功能介绍、操作步骤、参数说明和常见问题。{{ toolset }} · 规划酱ArcMap工具箱。">
+    <meta name="keywords" content="规划酱,{{ tool_name }},ArcGIS,ArcMap,{{ toolset }},国土空间规划">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="城市画匠">
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <style>
+        /* === Brand Colors (shared with ghchan.cn) === */
+        :root {
+            --primary: #005f73;
+            --secondary: #0a9396;
+            --accent: #94d2bd;
+            --accent-light: #e8f6f3;
+            --light: #f8f9fa;
+            --dark: #001219;
+            --gray: #adb5bd;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.8;
+            color: var(--dark);
+            background: var(--light);
+        }
+        a { text-decoration: none; color: var(--primary); }
+        a:hover { color: var(--secondary); }
+        .container { width: 90%; max-width: 780px; margin: 0 auto; }
+
+        /* === Simplified Header === */
+        .site-header {
+            background: white;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .site-header .container {
+            display: flex; justify-content: space-between; align-items: center;
+            height: 56px;
+        }
+        .logo { font-size: 1.3rem; font-weight: bold; color: var(--primary); }
+        .logo span { color: var(--accent); }
+        .back-link {
+            font-size: 0.88rem; color: var(--gray);
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--primary); }
+
+        /* === Article Head === */
+        .article-head { padding: 2.5rem 0 1.8rem; }
+        .article-head h1 {
+            font-size: 1.8rem; font-weight: 700; color: var(--dark);
+            line-height: 1.3; margin-bottom: 0.8rem;
+            display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+        }
+        .badge {
+            display: inline-block; font-size: 0.7rem; font-weight: 600;
+            padding: 3px 12px; border-radius: 4px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            vertical-align: middle;
+        }
+        .badge-new { background: #d4edda; color: #155724; }
+        .badge-update { background: #fff3cd; color: #856404; }
+        .badge-beta { background: #e2e3f1; color: #383d6e; }
+
+        .article-meta {
+            display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start;
+        }
+        .meta-tag {
+            display: inline-block; font-size: 0.8rem;
+            padding: 3px 14px; border-radius: 4px;
+            background: var(--accent-light); color: var(--primary);
+            font-weight: 500;
+        }
+        .meta-tag.version {
+            background: #eef7f9; color: var(--secondary);
+        }
+
+        /* === CTA Bar (公众号引导) === */
+        .cta-bar {
+            padding: 0.7rem 1.2rem; margin-bottom: 1.2rem;
+            background: var(--accent-light); border-radius: 8px;
+            font-size: 0.88rem; color: var(--primary);
+            display: flex; align-items: center; gap: 0.4rem;
+        }
+        .cta-bar strong { font-weight: 600; }
+
+        /* === Update Summary Strip (non-numbered, below CTA) === */
+        .update-summary {
+            background: #fffbf0; border: 1px solid #f5e6c8;
+            border-radius: 8px; padding: 1rem 1.2rem;
+            margin-bottom: 2rem; font-size: 0.9rem;
+        }
+        .update-summary .summary-label {
+            font-weight: 600; color: #856404; margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+        }
+        .update-summary p { margin-bottom: 0.5rem; color: #5a4e3a; }
+        .update-summary ul {
+            margin: 0.3rem 0 0 1.2rem; padding: 0;
+        }
+        .update-summary li {
+            margin-bottom: 0.2rem; color: #5a4e3a;
+            line-height: 1.7;
+        }
+
+        /* === Section === */
+        .section {
+            background: white; border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem; margin-bottom: 1.2rem;
+            scroll-margin-top: 70px;
+        }
+        .section h2 {
+            font-size: 1.25rem; font-weight: 700; color: var(--primary);
+            margin-bottom: 1.2rem; padding-bottom: 0.7rem;
+            border-bottom: 2px solid var(--accent-light);
+            display: flex; align-items: center; gap: 0.6rem;
+        }
+        .section h2 .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 30px; height: 30px; border-radius: 50%;
+            background: var(--primary); color: white;
+            font-size: 0.8rem; font-weight: 600; flex-shrink: 0;
+        }
+
+        /* === Article Body Typography === */
+        .section p { margin-bottom: 1rem; }
+        .section ul, .section ol {
+            margin: 0.5rem 0 1rem 1.5rem; line-height: 2;
+        }
+        .section li { margin-bottom: 0.3rem; }
+        .section strong { color: var(--primary); font-weight: 600; }
+        .section a {
+            color: var(--secondary); font-weight: 500;
+            text-decoration: underline; text-underline-offset: 3px;
+            transition: color 0.2s;
+        }
+        .section a:hover { color: var(--primary); }
+        .section code {
+            background: #f0f4f5; padding: 2px 7px; border-radius: 4px;
+            font-size: 0.88em; font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+            color: #c7254e;
+        }
+        .section h3 {
+            font-size: 1.05rem; font-weight: 600; color: var(--secondary);
+            margin: 1.5rem 0 0.6rem; padding-bottom: 0.3rem;
+            border-bottom: 1px dashed var(--accent);
+        }
+        .section h3:first-child { margin-top: 0; }
+
+        /* === Screenshot Images === */
+        .section .screenshot {
+            max-width: 100%; border-radius: 6px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin: 1rem 0; display: block;
+        }
+
+        /* === Parameter Table === */
+        .param-table {
+            width: 100%; border-collapse: collapse;
+            margin: 1rem 0; font-size: 0.88rem;
+        }
+        .param-table th {
+            background: var(--primary); color: white;
+            padding: 0.7rem 0.8rem; text-align: left; font-weight: 500;
+        }
+        .param-table td {
+            padding: 0.65rem 0.8rem; border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+        .param-table tr:hover td { background: #f8fcfc; }
+
+        /* === Tip Box === */
+        .tip {
+            background: var(--accent-light); border-left: 3px solid var(--accent);
+            padding: 0.75rem 1rem; margin: 1rem 0;
+            border-radius: 0 6px 6px 0; font-size: 0.9rem; line-height: 1.7;
+        }
+        .tip p { margin-bottom: 0; }
+        .tip p + p { margin-top: 0.5rem; }
+
+        /* === FAQ Questions (Q1. Q2. format) === */
+        .faq-item {
+            font-size: 1rem; margin-bottom: 0;
+        }
+        .faq-item strong {
+            display: block; font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+        .faq-item + p:not(.faq-item) {
+            margin-bottom: 1.2rem; padding-bottom: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .faq-item + p:not(.faq-item):last-child {
+            border-bottom: none; padding-bottom: 0;
+        }
+
+        /* === Standard Footer === */
+        footer {
+            text-align: center; padding: 2.5rem 0 2rem;
+            margin-top: 1.5rem;color: var(--gray);
+        }
+        .footer-content {
+            display: flex; flex-direction: column; align-items: center;
+            max-width: 600px; margin: 0 auto;
+        }
+        .brand-divider {
+            letter-spacing: 2px; 
+            font-weight: 500; font-size: 0.85rem;
+        }
+        .footer-copyright {
+            margin-top: 1.5rem;
+            font-size: 0.8rem; 
+            letter-spacing: 0.3px;
+        }
+
+        /* === Responsive === */
+        @media (max-width: 768px) {
+            .container { width: 94%; }
+            .section { padding: 1.5rem; }
+            .article-head h1 { font-size: 1.4rem; }
+            .cta-bar { font-size: 0.82rem; }
+            .param-table { font-size: 0.82rem; }
+            .param-table th, .param-table td { padding: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <a href="/" class="logo">规划<span>酱</span></a>
+        <a href="/guide" class="back-link">&larr; 返回目录</a>
+    </div>
+</header>
+
+<main class="container">
+    <div class="article-head">
+        <h1>
+            {{ tool_name }}
+            {% if badge == "new" %}<span class="badge badge-new">NEW</span>
+            {% elif badge == "升级" %}<span class="badge badge-update">升级</span>
+            {% elif badge == "beta" %}<span class="badge badge-beta">BETA</span>
+            {% elif badge %}<span class="badge badge-update">{{ badge }}</span>
+            {% endif %}
+        </h1>
+        <div class="article-meta">
+            <span class="meta-tag">工具集：{{ toolset }}</span>
+            {% if toolbox_version %}<span class="meta-tag version">{{ toolbox_version }}</span>{% endif %}
+            {% if version %}<span class="meta-tag version">{{ version }}</span>{% endif %}
+        </div>
+    </div>
+
+    <div class="cta-bar">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+            <img src="/img/qrcode.jpg" alt="规划酱公众号二维码" 
+                width="50" height="50" 
+                style="border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); flex-shrink: 0;"/>
+            <div>
+                <p style="font-size: 0.9rem; margin: 0; line-height: 1.4;">关注公众号<strong>[规划酱]</strong></p>
+                <p style="font-size: 0.9rem; margin: 0; line-height: 1.4;">第一时间收到更新推送</p>
+             </div>
+        </div>
+    </div>
+
+    {% if update_summary %}
+    <div class="update-summary">
+        <div class="summary-label">本次更新</div>
+        {{ update_summary }}
+    </div>
+    {% endif %}
+
+    {% for sec in sections %}
+    <article class="section" id="sec-{{ loop.index0 }}">
+        <h2><span class="num">{{ "%02d"|format(loop.index) }}</span>{{ sec.title }}</h2>
+        {{ sec.html }}
+    </article>
+    {% endfor %}
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="brand-divider">═════ 规划酱 · 国土空间规划的数字化助手 ═════</div>
+            <div style="margin-top: 1rem;">
+                <img src="/img/qrcode.jpg" alt="规划酱公众号二维码" width="70" height="70" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);"/>
+                <p style="font-size: 0.9rem; margin-top: 0.3rem; ">关注<strong>[规划酱]</strong>，更新不错过</p>
+            </div>
+            <p class="footer-copyright">&copy; 2026 城市画匠 | ghchan.cn</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
