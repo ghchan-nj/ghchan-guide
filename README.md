@@ -7,6 +7,7 @@
 | 路径 | 内容 | 状态 |
 |------|------|------|
 | `cad_convert.md` + `cad_convert/img/` | CAD导入GIS（dwg/dxf 转 GDB）使用指南 | 试点首发 |
+| `notes/` | 工程与产品经验笔记（开发与协作过程中的做法复盘） | 新增 |
 | `build_guide.py` + `tool-guide-template.html` | 指南 Markdown → HTML 构建脚本与模板 | 随仓公开，可自行构建 |
 | 误差口径 / 术语口径 | 后置批次补充 | 计划中 |
 
@@ -15,6 +16,7 @@
 - 每个工具一份 `{tool_id}.md`（frontmatter 元数据 + `##` 分节正文），截图占位写作 `[截图：文件名.png]`，实际图片放 `{tool_id}/img/`。
 - 目录与文件名统一使用工具英文/拼音 id，与工具能力 ID 一致。
 - 运行 `python build_guide.py` 可在本地生成对应网页。
+- `notes/` 下的经验笔记为纯 Markdown，不走 `build_guide.py` 构建（该脚本按工具 id 定向生成，不扫描目录）。
 
 ## 许可
 
