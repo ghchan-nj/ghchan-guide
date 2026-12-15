@@ -11,13 +11,14 @@ build_guide.py - 说明文 Markdown -> HTML 构建脚本
     python build_guide.py jzd01 D:\BaiduSyncdisk\ghchan_fwq\guide
 
 文件结构:
-    {dir_path}/
+    {repo_root}/
     ├── build_guide.py              ← 本脚本
     ├── tool-guide-template.html    ← Jinja2 模板
-    ├── {tool_id}.md                ← Markdown 源文件
-    └── {tool_id}/
-        ├── index.html              ← 生成的网页
-        └── img/                    ← 截图目录
+    └── guides/                     ← 指南区 (dir_path)
+        ├── {tool_id}.md            ← Markdown 源文件
+        └── {tool_id}/
+            ├── index.html          ← 生成的网页
+            └── img/                ← 截图目录
 
 依赖: jinja2, markdown (pip install jinja2 markdown)
 """
@@ -140,8 +141,8 @@ def build(tool_id, dir_path):
     with open(md_file, 'r', encoding='utf-8') as f:
         md_text = f.read()
 
-    # Read template
-    template_path = os.path.join(dir_path, 'tool-guide-template.html')
+    # Read template (lives at repo root, next to this script)
+    template_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tool-guide-template.html')
     with open(template_path, 'r', encoding='utf-8') as f:
         template_str = f.read()
 
@@ -192,5 +193,5 @@ def build(tool_id, dir_path):
 if __name__ == '__main__':
 
     tool_id = 'cad_convert'
-    dir_path = os.path.dirname(os.path.abspath(__file__))
+    dir_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guides')
     build(tool_id, dir_path)

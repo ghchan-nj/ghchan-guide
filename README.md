@@ -6,16 +6,18 @@
 
 | 路径 | 内容 | 状态 |
 |------|------|------|
-| `cad_convert.md` + `cad_convert/img/` | CAD导入GIS（dwg/dxf 转 GDB）使用指南 | 试点首发 |
-| `notes/` | 工程与产品经验笔记（开发与协作过程中的做法复盘） | 新增 |
+| `guides/` | 工具使用指南区（`cad_convert.md` + `cad_convert/img/`，dwg/dxf 转 GDB） | 试点首发 |
+| `skills/` | 面向 AI 客户端的 skill 发布区（含 version.json 版本清单） | 筹备中 |
+| `calibers/` | 误差口径 / 术语口径内容区 | 预留 |
+| `notes/` | 工程与产品经验笔记（开发与协作过程中的做法复盘） | 已开放 |
 | `build_guide.py` + `tool-guide-template.html` | 指南 Markdown → HTML 构建脚本与模板 | 随仓公开，可自行构建 |
-| 误差口径 / 术语口径 | 后置批次补充 | 计划中 |
 
 ## 目录约定
 
-- 每个工具一份 `{tool_id}.md`（frontmatter 元数据 + `##` 分节正文），截图占位写作 `[截图：文件名.png]`，实际图片放 `{tool_id}/img/`。
+- 仓分四区：`guides/`（指南）、`skills/`（skill）、`calibers/`（口径，预留）、`notes/`（经验笔记）。
+- 指南集中在 `guides/` 下：每个工具一份 `guides/{tool_id}.md`（frontmatter 元数据 + `##` 分节正文），截图占位写作 `[截图：文件名.png]`，实际图片放 `guides/{tool_id}/img/`。
 - 目录与文件名统一使用工具英文/拼音 id，与工具能力 ID 一致。
-- 运行 `python build_guide.py` 可在本地生成对应网页。
+- 在仓库根目录运行 `python build_guide.py` 可在本地生成对应网页（脚本自动读取 `guides/`）。
 - `notes/` 下的经验笔记为纯 Markdown，不走 `build_guide.py` 构建（该脚本按工具 id 定向生成，不扫描目录）。
 
 ## 许可
