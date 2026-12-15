@@ -10,11 +10,12 @@
 | `skills/` | 面向 AI 客户端的 skill 发布区（含 version.json 版本清单） | 筹备中 |
 | `calibers/` | 误差口径 / 术语口径内容区 | 预留 |
 | `notes/` | 工程与产品经验笔记（开发与协作过程中的做法复盘） | 已开放 |
+| `posts/` | 对外技术文定稿（多智能体协作与工具开发，脱敏后发布） | 已开放 |
 | `build_guide.py` + `tool-guide-template.html` | 指南 Markdown → HTML 构建脚本与模板 | 随仓公开，可自行构建 |
 
 ## 目录约定
 
-- 仓分四区：`guides/`（指南）、`skills/`（skill）、`calibers/`（口径，预留）、`notes/`（经验笔记）。
+- 仓分五区：`guides/`（指南）、`skills/`（skill）、`calibers/`（口径，预留）、`notes/`（经验笔记）、`posts/`（对外技术文）。
 - 指南集中在 `guides/` 下：每个工具一份 `guides/{tool_id}.md`（frontmatter 元数据 + `##` 分节正文），截图占位写作 `[截图：文件名.png]`，实际图片放 `guides/{tool_id}/img/`。
 - 目录与文件名统一使用工具英文/拼音 id，与工具能力 ID 一致。
 - 在仓库根目录运行 `python build_guide.py` 可在本地生成对应网页（脚本自动读取 `guides/`）。
