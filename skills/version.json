@@ -1,0 +1,22 @@
+{
+  "skills": [
+    {
+      "id": "context_tax_governance",
+      "name": "上下文税治理",
+      "version": "2026.12",
+      "applies_to": "任意支持记忆注入的 agent 框架",
+      "summary": "常驻上下文变重时的治理方法：判定四问、健康门、六步收敛流程与硬规则，让记忆只留规则位、细节落承载文档。",
+      "path": "context-tax-governance/SKILL.md",
+      "kind": "experience",
+      "free": true
+    }
+  ],
+  "mirrors": [
+    "https://ghchan.cn/skills/",
+    "https://raw.githubusercontent.com/ghchan-nj/ghchan-guide/main/skills/",
+    "https://cdn.jsdelivr.net/gh/ghchan-nj/ghchan-guide/skills/"
+  ],
+  "news": [
+    "上下文税治理 skill 首发（经验类，免费）"
+  ]
+}
